@@ -1,5 +1,0 @@
-# A policy makes operations stricter without a code change. It can only raise
-# the access level or add scopes; it never lets more callers in.
-operations:
-  orders.place:
-    requires: [orders:place]   # a user needs this scope to order
