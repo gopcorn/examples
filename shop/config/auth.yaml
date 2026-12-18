@@ -1,0 +1,7 @@
+# Who is calling? One provider here: API keys. A kernel can also read JWTs
+# from an identity provider, or headers that a gateway sets (see the sign-in
+# chapter of the docs). A change in this file needs no code change.
+providers:
+  - name: keys
+    api_key:
+      keys_file: /config/api-keys.yaml

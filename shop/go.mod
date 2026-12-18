@@ -1,0 +1,5 @@
+module github.com/gopcorn/examples/shop
+
+go 1.27.1
+
+require github.com/gopcorn/kernel/sdk v1.1.0

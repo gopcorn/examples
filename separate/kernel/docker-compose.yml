@@ -1,0 +1,92 @@
+# The kernel project of the "separate" example: the ready-made kernel and the services
+# it uses (Postgres, Redis, NATS, Jaeger). It knows nothing about the shop. It has the
+# database password, the broker address, the sign-in settings and the secrets of the
+# guards. The features come from another project (../app) and join this kernel over a
+# Unix socket on a shared volume.
+#
+#   docker compose up -d --build    start the kernel project (run this first)
+#   (start ../app next)             the kernel serves requests once the features have joined
+#   docker compose down -v          stop and delete everything, including the data
+#
+# The kernel waits up to 10 minutes for the first features process, and restarts
+# itself until one comes. The shop answers on http://localhost:8082 (SHOP_PORT) and the
+# traces are on http://localhost:16687 (Jaeger).
+#
+# Nothing here is for production: the passwords and tokens are fixed demo values.
+name: gopcorn-shop-kernel
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: shop
+      POSTGRES_PASSWORD: shop
+      POSTGRES_DB: shop
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "shop", "-d", "shop"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  nats:
+    image: nats:2
+    command: ["-js"]
+
+  jaeger:
+    image: jaegertracing/all-in-one:1.65.0
+    environment:
+      COLLECTOR_OTLP_ENABLED: "true"
+    ports: ["127.0.0.1:16687:16686"]
+
+  kernel:
+    build: .
+    # -socket: where a features process says hello. -wait: how long to wait for the
+    # first one. The kernel needs no count: it waits for all features of that process.
+    command: ["-addr", ":8080", "-socket", "/run/shop/kernel.sock", "-wait", "10m"]
+    restart: unless-stopped
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+      nats: {condition: service_started}
+      jaeger: {condition: service_started}
+    ports: ["127.0.0.1:${SHOP_PORT:-8082}:8080"]
+    healthcheck:   # healthy once the features process has joined: /readyz answers 200 only then
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://localhost:8080/readyz"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - ../../shop/config:/config:ro
+      - sockets:/run/shop        # shared with the features project
+    environment:
+      DATABASE_URL: postgres://shop:shop@postgres:5432/shop?sslmode=disable
+      REDIS_URL: redis://redis:6379
+      NATS_URL: nats://nats:4222
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318
+      OTEL_SERVICE_NAME: shop-kernel
+      KERNEL_AUTH_CONFIG: /config/auth.yaml
+      KERNEL_POLICY_FILE: /config/policy.yaml
+      KERNEL_ADMIN_TOKENS_FILE: /config/admin-tokens.json
+      KERNEL_AUDIT_LOG: /data/audit.log
+      KERNEL_RATE_LIMIT: "20:40"
+      KERNEL_RATE_LIMIT_OPS: "orders.place=2:10"
+      KERNEL_RATE_LIMIT_SCOPE: shared      # the counters are in Redis, so all kernels share them
+      KERNEL_CALLBACK_REPLAY: shared       # used callback URLs are in Redis (added with update v1.1.0)
+      # The guards of the payments feature run in the kernel, so the kernel holds their
+      # secrets (16 characters or more). The features process holds only the callback
+      # secret, to make callback URLs.
+      PAYMENTS_WEBHOOK_SECRET: demo-webhook-secret-0123456789
+      PAYMENTS_CALLBACK_SECRET: demo-callback-secret-0123456789
+
+volumes:
+  # A fixed name, so that the features project can join it as an external volume.
+  sockets:
+    name: shop-sockets

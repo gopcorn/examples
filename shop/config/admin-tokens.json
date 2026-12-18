@@ -1,0 +1,5 @@
+[
+  {"name": "ops",   "token": "ops-demo-token-0123456789",   "scopes": ["read", "metrics"]},
+  {"name": "flags", "token": "flags-demo-token-0123456789", "scopes": ["read", "flags:write"]},
+  {"name": "root",  "token": "root-demo-token-0123456789",  "scopes": ["*"]}
+]
