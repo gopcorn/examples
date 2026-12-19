@@ -1,0 +1,28 @@
+# Sign-in providers, tried in order. Each request goes to the first provider
+# that recognises its credential, and that provider's answer is final.
+# Keep the ones you use, then: kernelctl auth check auth.yaml
+providers:
+  # Tokens from your identity provider, checked with its public keys.
+  - name: idp
+    jwt:
+      algorithm: RS256
+      jwks_url: https://login.example.com/.well-known/jwks.json
+      issuer: https://login.example.com
+      audience: github.com/gopcorn/examples/shop
+      # claims: {subject: sub, tenant: tenant, scopes: scope, role: role}
+      # operator_role: operator
+
+  # API keys for partners and machines, in a file of SHA-256 hashes:
+  #   printf %s "$KEY" | shasum -a 256
+  # Send kill -HUP to the server after editing it.
+  # - name: partners
+  #   api_key:
+  #     header: X-Api-Key
+  #     keys_file: api-keys.yaml
+
+  # An identity set by a gateway in front of this server. The header is
+  # ignored, and removed, on requests from anywhere else.
+  # - name: gateway
+  #   trusted_header:
+  #     header: X-Authenticated-User
+  #     from_cidrs: [10.0.0.0/8]

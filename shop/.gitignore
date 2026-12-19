@@ -1,0 +1,9 @@
+go.work
+go.work.sum
+kernel.env
+flags.json
+flags.json.settings.json
+*.db
+*.db-shm
+*.db-wal
+/features-bin

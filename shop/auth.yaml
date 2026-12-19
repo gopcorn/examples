@@ -1,0 +1,4 @@
+providers:
+  - name: keys
+    api_key:
+      keys_file: api-keys.yaml

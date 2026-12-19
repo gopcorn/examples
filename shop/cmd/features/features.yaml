@@ -1,0 +1,12 @@
+# Config that is compiled into the binary: one section for each feature, read with
+# h.Config(&cfg). Layers on top, lowest first: this file, a file named by
+# FEATURES_CONFIG (KERNEL_CONFIG in the embedded layout), FEATURE_* environment
+# variables (FEATURE_HELLO__GREETING=Hi). Never write a secret here: add _env or _file
+# to the key (api_key_env: NAME) and use the type sdk.SecretString.
+features:
+  hello:
+    # greeting: Hello
+  catalog:
+    # greeting: Catalog
+  reviews:
+    # greeting: Reviews
