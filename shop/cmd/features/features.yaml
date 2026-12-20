@@ -6,6 +6,8 @@
 features:
   hello:
     # greeting: Hello
+  orders:
+    # greeting: Orders
   catalog:
     # greeting: Catalog
   reviews:

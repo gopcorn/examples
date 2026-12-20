@@ -1,13 +1,13 @@
 keys:
   - name: alice
-    sha256: 8cd08e18609e860b5d953afe4ed7789ee02182e7e985fbd119766182b9e618a8
+    sha256: 722d8ff9fc08237a3c0eb95efb88a572899ffaba7a4816219ac44259a25c8701
     subject: alice
   - name: staff
-    sha256: 6267829e589e01536e915b0888e5d50a91eba90cb9c88d18a479bb4205b93b4b
+    sha256: 45509b71757c0a160f8ac0976eef36bcc162ab9b6a744ead53bcb1bcfecaa0cd
     subject: staff-1
     operator: true
     scopes: [catalog:write]
   - name: intern
-    sha256: 6b21771f79b8e1826705cb315d476843d266c94a438fc4b07fdae22e75c8d866
+    sha256: 0d63d65ccfd341413b72e02d72b13fb93aad07ffac171f625a8861446085bccc
     subject: intern-1
     operator: true

@@ -4,8 +4,8 @@ go 1.27.5
 
 require (
 	github.com/gopcorn/kernel/client v1.3.0
-	github.com/gopcorn/kernel/kernel v1.3.0
-	github.com/gopcorn/kernel/sdk v1.2.0
+	github.com/gopcorn/kernel/kernel v1.7.0
+	github.com/gopcorn/kernel/sdk v1.4.0
 )
 
 require (

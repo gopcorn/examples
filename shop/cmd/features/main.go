@@ -17,6 +17,7 @@ import (
 
 	"github.com/gopcorn/examples/shop/features/catalog"
 	"github.com/gopcorn/examples/shop/features/hello"
+	"github.com/gopcorn/examples/shop/features/orders"
 	"github.com/gopcorn/examples/shop/features/reviews"
 	// kernelctl:imports
 )
@@ -63,6 +64,7 @@ func main() {
 	defer stop()
 	err := client.Run(ctx, cfg,
 		hello.Feature{},
+		orders.Feature{},
 		catalog.Feature{},
 		reviews.Feature{},
 		// kernelctl:features

@@ -1,6 +1,5 @@
 # Services for the shop on your computer: Postgres, Redis and Kafka.
 # Start them with "docker compose up -d --wait". Stop them with "docker compose down".
-# "docker compose --profile dashboard up -d --wait" also starts the dashboard on port 8090.
 services:
   postgres:
     image: postgres:17
@@ -31,33 +30,3 @@ services:
         ]
       interval: 5s
       retries: 30
-
-  # added with update v1.7.0: the dashboard and its own database (a trial setup: plain HTTP, fixed key).
-  # The kernel runs on your computer (kernelctl dev), so the dashboard reaches it at host.docker.internal.
-  dashboard-db:
-    profiles: ["dashboard"]
-    image: postgres:17
-    environment:
-      POSTGRES_USER: dashboard
-      POSTGRES_PASSWORD: dashboard
-      POSTGRES_DB: dashboard
-    healthcheck:
-      test: ["CMD", "pg_isready", "-U", "dashboard"]
-      interval: 2s
-      retries: 30
-  dashboard:
-    profiles: ["dashboard"]
-    image: ghcr.io/gopcorn/dashboard:latest
-    depends_on:
-      dashboard-db: { condition: service_healthy }
-    ports: ["8090:8090"]
-    extra_hosts: ["host.docker.internal:host-gateway"]
-    environment:
-      DATABASE_URL: postgres://dashboard:dashboard@dashboard-db:5432/dashboard
-      DASHBOARD_ADDR: ":8090"
-      DASHBOARD_DEV: "true"
-      DASHBOARD_ORIGIN: http://localhost:8090
-      DASHBOARD_SECRET_KEY: "1111111111111111111111111111111111111111111111111111111111111111" # a trial value: use openssl rand -hex 32
-      DASHBOARD_ADMIN_PASSWORD: change-me-please-0123
-      DASHBOARD_KERNELS_FILE: /etc/dashboard/kernels.yaml
-    volumes: ["./dashboard-kernels.yaml:/etc/dashboard/kernels.yaml:ro"]

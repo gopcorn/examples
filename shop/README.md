@@ -20,27 +20,12 @@ Start the kernel and your features together:
     curl localhost:8080/readyz
 
 The admin API is at http://localhost:8080/admin. In development the admin
-token is change-me-please-0123. (Before kernel v1.7.0 the kernel also served a
-page at /admin/ui. It is gone: use the dashboard, below.)
+token is change-me-please-0123. The dashboard is a separate service:
+github.com/gopcorn/dashboard.
 
 Settings of the kernel (database, cache, events, sign-in, limits) are
 environment variables. Copy kernel.env.example to kernel.env and set what you
 need. kernelctl dev reads it.
-
-## Watch it in the dashboard
-
-<!-- added with update v1.7.0 -->
-The dashboard is a separate service that shows one kernel or a whole fleet, live,
-and sends changes to the kernels that you choose. It needs kernel v1.7.0 or later.
-
-    docker compose --profile dashboard up -d --wait
-    open http://localhost:8090
-
-Sign in as admin with change-me-please-0123. The dashboard asks for a new password at
-once. dashboard-kernels.yaml tells it about the kernel on localhost:8080 (the one that
-kernelctl dev starts, with the development admin token). Add more kernels to the file to
-see a fleet. For production use mutual TLS and a token for each kernel: see
-https://gopcorn.github.io/dashboard/.
 
 ## Add a feature
 

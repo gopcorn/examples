@@ -7,3 +7,5 @@ flags.json.settings.json
 *.db-shm
 *.db-wal
 /features-bin
+api-keys.yaml
+auth.yaml

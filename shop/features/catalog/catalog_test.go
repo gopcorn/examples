@@ -46,7 +46,6 @@ func TestAddThenGet(t *testing.T) {
 	if r := call(k, "add", `{"id":"pen","name":"A pen","price":150}`, anyone); r.Status != 401 {
 		t.Fatalf("anonymous add: %d, want 401", r.Status)
 	}
-
 	if r := call(k, "add", `{"id":"pen","name":"A pen","price":150}`, intern); r.Status != 403 {
 		t.Fatalf("add without the scope: %d, want 403", r.Status)
 	}

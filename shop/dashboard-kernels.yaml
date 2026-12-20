@@ -1,6 +1,0 @@
-# added with update v1.7.0: the kernels that the dashboard watches (see compose.yaml).
-kernels:
-  - name: shop
-    url: http://host.docker.internal:8080 # the kernel of "kernelctl dev"
-    insecure_plain_http: true             # development only: use https:// and mutual TLS in production
-    token: change-me-please-0123          # development only: use token_file in production
