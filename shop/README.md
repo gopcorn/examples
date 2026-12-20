@@ -20,7 +20,7 @@ Start the kernel and your features together:
     curl localhost:8080/readyz
 
 The admin API is at http://localhost:8080/admin. In development the admin
-token is change-me-please-0123. (Before kernel v2.0.0 the kernel also served a
+token is change-me-please-0123. (Before kernel v1.7.0 the kernel also served a
 page at /admin/ui. It is gone: use the dashboard, below.)
 
 Settings of the kernel (database, cache, events, sign-in, limits) are
@@ -29,9 +29,9 @@ need. kernelctl dev reads it.
 
 ## Watch it in the dashboard
 
-<!-- added with update v2.0.0 -->
+<!-- added with update v1.7.0 -->
 The dashboard is a separate service that shows one kernel or a whole fleet, live,
-and sends changes to the kernels that you choose. It needs kernel v2.0.0 or later.
+and sends changes to the kernels that you choose. It needs kernel v1.7.0 or later.
 
     docker compose --profile dashboard up -d --wait
     open http://localhost:8090

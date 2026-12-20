@@ -32,7 +32,7 @@ services:
       interval: 5s
       retries: 30
 
-  # added with update v2.0.0: the dashboard and its own database (a trial setup: plain HTTP, fixed key).
+  # added with update v1.7.0: the dashboard and its own database (a trial setup: plain HTTP, fixed key).
   # The kernel runs on your computer (kernelctl dev), so the dashboard reaches it at host.docker.internal.
   dashboard-db:
     profiles: ["dashboard"]

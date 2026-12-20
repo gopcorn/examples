@@ -1,4 +1,4 @@
-# added with update v2.0.0: the kernels that the dashboard watches (see compose.yaml).
+# added with update v1.7.0: the kernels that the dashboard watches (see compose.yaml).
 kernels:
   - name: shop
     url: http://host.docker.internal:8080 # the kernel of "kernelctl dev"
