@@ -19,6 +19,7 @@ import (
 	"github.com/gopcorn/examples/shop/features/hello"
 	"github.com/gopcorn/examples/shop/features/orders"
 	"github.com/gopcorn/examples/shop/features/reviews"
+	"github.com/gopcorn/examples/shop/features/wallet"
 	// kernelctl:imports
 )
 
@@ -67,6 +68,7 @@ func main() {
 		orders.Feature{},
 		catalog.Feature{},
 		reviews.Feature{},
+		wallet.Feature{},
 		// kernelctl:features
 	)
 	if err != nil {

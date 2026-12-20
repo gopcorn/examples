@@ -12,3 +12,5 @@ features:
     # greeting: Catalog
   reviews:
     # greeting: Reviews
+  wallet:
+    # greeting: Wallet

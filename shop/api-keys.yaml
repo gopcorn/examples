@@ -6,7 +6,7 @@ keys:
     sha256: 45509b71757c0a160f8ac0976eef36bcc162ab9b6a744ead53bcb1bcfecaa0cd
     subject: staff-1
     operator: true
-    scopes: [catalog:write]
+    scopes: [catalog:write, wallet:credit, tokens:read]
   - name: intern
     sha256: 0d63d65ccfd341413b72e02d72b13fb93aad07ffac171f625a8861446085bccc
     subject: intern-1
