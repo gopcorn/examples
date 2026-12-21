@@ -21,3 +21,5 @@ features:
   digest:
     interval: 2s
     # greeting: Digest
+  fulfil:
+    # greeting: Fulfil

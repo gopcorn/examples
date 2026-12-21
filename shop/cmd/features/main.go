@@ -12,11 +12,13 @@ import (
 	"os/signal"
 	"syscall"
 
+	"github.com/gopcorn/kernel/adapters/temporal"
 	"github.com/gopcorn/kernel/client"
 	"github.com/gopcorn/kernel/kernel/config"
 
 	"github.com/gopcorn/examples/shop/features/catalog"
 	"github.com/gopcorn/examples/shop/features/digest"
+	"github.com/gopcorn/examples/shop/features/fulfil"
 	"github.com/gopcorn/examples/shop/features/hello"
 	"github.com/gopcorn/examples/shop/features/notifier"
 	"github.com/gopcorn/examples/shop/features/orders"
@@ -64,6 +66,15 @@ func main() {
 	if cfg.KernelSocket == "" || cfg.OwnSocket == "" {
 		log.Fatal("set KERNEL_SOCKET and FEATURES_SOCKET (kernelctl dev sets them for you)")
 	}
+
+	// ******* TEMPORAL
+	var tcfg temporal.Config
+	if err := tcfg.ApplyEnv(os.Getenv); err != nil {
+		log.Fatal(err)
+	}
+	cfg.Workflows = temporal.New(tcfg, nil)
+	// *******
+
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 	err := client.Run(ctx, cfg,
@@ -75,6 +86,7 @@ func main() {
 		notifier.Feature{},
 		payments.Feature{},
 		&digest.Feature{},
+		fulfil.Feature{},
 		// kernelctl:features
 	)
 	if err != nil {
