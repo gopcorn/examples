@@ -18,3 +18,6 @@ features:
     # greeting: Notifier
   payments:
     greeting: Payments
+  digest:
+    interval: 2s
+    # greeting: Digest
