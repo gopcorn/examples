@@ -2,6 +2,8 @@ keys:
   - name: alice
     sha256: 722d8ff9fc08237a3c0eb95efb88a572899ffaba7a4816219ac44259a25c8701
     subject: alice
+    tenant: acme
+    scopes: [orders:place]
   - name: staff
     sha256: 45509b71757c0a160f8ac0976eef36bcc162ab9b6a744ead53bcb1bcfecaa0cd
     subject: staff-1

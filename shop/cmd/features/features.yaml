@@ -16,3 +16,5 @@ features:
     # greeting: Wallet
   notifier:
     # greeting: Notifier
+  payments:
+    greeting: Payments

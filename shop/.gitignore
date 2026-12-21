@@ -9,3 +9,6 @@ flags.json.settings.json
 /features-bin
 api-keys.yaml
 auth.yaml
+admin-tokens.json
+policy.yaml
+audit.jsonl
