@@ -14,3 +14,5 @@ features:
     # greeting: Reviews
   wallet:
     # greeting: Wallet
+  notifier:
+    # greeting: Notifier

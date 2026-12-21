@@ -2,6 +2,7 @@ package orders
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 
 	"github.com/gopcorn/kernel/sdk"
@@ -44,6 +45,7 @@ func placeOp(h sdk.Host) sdk.Op {
 				return Order{}, err
 			}
 			// 2. Charge the wallet. The key makes a repeated debit do nothing.
+			// the key is an idempotency key
 			if _, err := sdk.CallJSON[debitReq, struct{}](ctx, h, "wallet", "debit", "order:"+r.Key,
 				debitReq{User: user, Amount: p.Price}); err != nil {
 				return Order{}, err
@@ -58,9 +60,24 @@ func placeOp(h sdk.Host) sdk.Op {
 				if err := sdk.PutJSON(ctx, tx, orderKey(o.ID), o); err != nil {
 					return err
 				}
+
 				return sdk.PutJSON(ctx, tx, userKey(user), append(ids, o.ID))
 			})
-			return o, err
+
+			// publish to bus (later kafka)
+			if err != nil {
+				return Order{}, err
+			}
+
+			// tell other features. orders does not know who listens.
+			body, err := json.Marshal(o)
+			if err != nil {
+				return Order{}, err
+			}
+			return o, h.Bus().Publish(ctx, sdk.Event{
+				Topic:   "order.placed",
+				Payload: body,
+			})
 		}),
 	}
 }
