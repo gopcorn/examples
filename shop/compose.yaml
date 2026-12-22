@@ -30,3 +30,54 @@ services:
         ]
       interval: 5s
       retries: 30
+
+  # added with update v1.8.0: run the kernel and the features process in containers.
+  # Start with: docker compose --profile docker up --build
+  # The two containers share the volume "socket" and run as user 10001.
+  kernel:
+    profiles: [docker]
+    build:
+      context: .
+      dockerfile: Dockerfile.kernel
+    command: ["-addr", ":8080", "-socket", "/run/shop/kernel.sock", "-wait", "60s"]
+    environment:
+      # added with update v1.8.1: scoped admin tokens with an expiry replace KERNEL_ADMIN_TOKEN, which the kernel no longer reads
+      KERNEL_ADMIN_TOKENS_FILE: /etc/shop/admin-tokens.json
+      DATABASE_URL: postgres://shop:shop@postgres:5432/shop?sslmode=disable
+      KERNEL_AUTH_CONFIG: /etc/shop/auth.yaml
+      REDIS_URL: redis://redis:6379
+      # A development value. Use a secret file in production.
+      PAYMENTS_WEBHOOK_SECRET: change-me-webhook-secret-0123
+    volumes:
+      - socket:/run/shop
+      - ./auth.yaml:/etc/shop/auth.yaml:ro
+      # A development file. Copy it and use your own tokens in production.
+      - ./admin-tokens.example.json:/etc/shop/admin-tokens.json:ro
+      # auth.yaml names this file with keys_file, as a path next to auth.yaml
+      - ./api-keys.yaml:/etc/shop/api-keys.yaml:ro
+    ports: ["8080:8080"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+  features:
+    profiles: [docker]
+    build:
+      context: .
+      dockerfile: Dockerfile.features
+    environment:
+      KERNEL_SOCKET: /run/shop/kernel.sock
+      FEATURES_SOCKET: /run/shop/features.sock
+    volumes:
+      - socket:/run/shop
+    depends_on: [kernel]
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+volumes:
+  socket:

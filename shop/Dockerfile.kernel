@@ -1,0 +1,22 @@
+# added with update v1.8.0: the ready-made kernel in its own image.
+# It downloads the release binary and checks its checksum.
+# Build argument KERNEL_VERSION: a release tag such as v1.8.0.
+FROM debian:12-slim AS fetch
+ARG KERNEL_VERSION=v1.8.0
+ARG TARGETARCH
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl && rm -rf /var/lib/apt/lists/*
+WORKDIR /dl
+RUN base="https://github.com/gopcorn/kernel/releases/download/kernel%2F${KERNEL_VERSION}" \
+ && curl -fsSLO "$base/kernel-linux-${TARGETARCH}" \
+ && curl -fsSLO "$base/checksums.txt" \
+ && sha256sum -c checksums.txt --ignore-missing \
+ && install -m 0755 "kernel-linux-${TARGETARCH}" /kernel \
+ && mkdir /run/shop
+
+FROM gcr.io/distroless/static-debian12
+# The socket directory belongs to user 10001. The features image uses the same user.
+COPY --from=fetch --chown=10001:10001 /run/shop /run/shop
+COPY --from=fetch /kernel /kernel
+USER 10001:10001
+EXPOSE 8080
+ENTRYPOINT ["/kernel"]
