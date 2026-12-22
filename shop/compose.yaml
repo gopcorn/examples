@@ -41,7 +41,7 @@ services:
       dockerfile: Dockerfile.kernel
     command: ["-addr", ":8080", "-socket", "/run/shop/kernel.sock", "-wait", "60s"]
     environment:
-      # added with update v1.9.0: scoped admin tokens with an expiry replace KERNEL_ADMIN_TOKEN, which the kernel no longer reads
+      # added with update v1.9.0: the admin tokens come from a file, with scopes and an expiry
       KERNEL_ADMIN_TOKENS_FILE: /etc/shop/admin-tokens.json
       DATABASE_URL: postgres://shop:shop@postgres:5432/shop?sslmode=disable
       KERNEL_AUTH_CONFIG: /etc/shop/auth.yaml
