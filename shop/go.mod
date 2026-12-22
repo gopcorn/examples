@@ -3,9 +3,9 @@ module github.com/gopcorn/examples/shop
 go 1.27.5
 
 require (
-	github.com/gopcorn/kernel/adapters v1.3.0
+	github.com/gopcorn/kernel/adapters v1.4.0
 	github.com/gopcorn/kernel/client v1.3.0
-	github.com/gopcorn/kernel/kernel v1.7.0
+	github.com/gopcorn/kernel/kernel v1.9.0
 	github.com/gopcorn/kernel/sdk v1.4.0
 )
 
