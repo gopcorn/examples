@@ -1,0 +1,13 @@
+[
+  {
+    "name": "dev",
+    "token": "change-me-please-0123",
+    "scopes": ["*"]
+  },
+  {
+    "name": "viewer",
+    "token": "change-me-viewer-token-0123",
+    "scopes": ["read", "metrics"],
+    "expires": "2027-12-31"
+  }
+]
