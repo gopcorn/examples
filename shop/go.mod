@@ -5,7 +5,7 @@ go 1.27.5
 require (
 	github.com/gopcorn/kernel/adapters v1.4.0
 	github.com/gopcorn/kernel/client v1.3.0
-	github.com/gopcorn/kernel/kernel v1.9.1
+	github.com/gopcorn/kernel/kernel v1.9.2
 	github.com/gopcorn/kernel/sdk v1.4.0
 )
 
