@@ -1,8 +1,8 @@
 # added with update v1.8.0: the ready-made kernel in its own image.
 # It downloads the release binary and checks its checksum.
-# Build argument KERNEL_VERSION: a release tag such as v1.9.0.
+# Build argument KERNEL_VERSION: a release tag such as v1.9.1.
 FROM debian:12-slim AS fetch
-ARG KERNEL_VERSION=v1.9.0
+ARG KERNEL_VERSION=v1.9.1
 ARG TARGETARCH
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl && rm -rf /var/lib/apt/lists/*
 WORKDIR /dl
