@@ -26,5 +26,6 @@ func (Feature) Init(h sdk.Host) error {
 
 	h.Handle(addOp(h))
 	h.Handle(listOp(h))
+	h.Handle(summaryOp(h)) // sqlc, Bun and SQL by hand in one transaction
 	return nil
 }

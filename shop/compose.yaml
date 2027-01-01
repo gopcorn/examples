@@ -71,8 +71,12 @@ services:
     environment:
       KERNEL_SOCKET: /run/shop/kernel.sock
       FEATURES_SOCKET: /run/shop/features.sock
+      # The dashboard reads the log lines of the features here. A development value: use your own token.
+      FEATURES_LOG_ADDR: ":9191"
+      FEATURES_LOG_TOKEN: change-me-feature-logs-0123
     volumes:
       - socket:/run/shop
+    ports: ["127.0.0.1:9191:9191"]
     depends_on: [kernel]
     restart: unless-stopped
     read_only: true

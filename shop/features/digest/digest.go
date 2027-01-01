@@ -7,6 +7,7 @@ package digest
 import (
 	"context"
 	"encoding/binary"
+	"log/slog"
 	"time"
 
 	"github.com/gopcorn/kernel/sdk"
@@ -24,6 +25,7 @@ type runsResponse struct {
 // Feature is what the kernel loads. It is also a sdk.Runner.
 type Feature struct {
 	h   sdk.Host
+	log *slog.Logger
 	cfg Config
 }
 
@@ -36,6 +38,7 @@ func (*Feature) RunnerSpec() sdk.RunnerSpec {
 
 func (f *Feature) Init(h sdk.Host) error {
 	f.h, f.cfg = h, Config{Interval: 10 * time.Second}
+	f.log = h.Log().With("feature", "digest")
 	if err := h.Config(&f.cfg); err != nil {
 		return err
 	}
@@ -63,7 +66,7 @@ func (f *Feature) Run(ctx context.Context) error {
 	return sdk.Every(f.cfg.Interval, func(ctx context.Context) error {
 		b := make([]byte, 8)
 		binary.BigEndian.PutUint64(b, f.runs(ctx)+1)
-		f.h.Log().InfoContext(ctx, "digest ran", "runs", f.runs(ctx)+1)
+		f.log.InfoContext(ctx, "digest ran", "runs", f.runs(ctx)+1)
 		return f.h.Store().Put(ctx, "runs", b)
-	}, func(err error) { f.h.Log().Error("digest failed", "err", err) }).Run(ctx)
+	}, func(err error) { f.log.Error("digest failed", "err", err) }).Run(ctx)
 }

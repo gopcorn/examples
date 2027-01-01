@@ -45,6 +45,8 @@ func (Feature) Init(h sdk.Host) error {
 	if err := h.Config(&cfg); err != nil {
 		return err
 	}
+	// In a features process h.Log() does not add the name of the feature. The dashboard filters by it.
+	log := h.Log().With("feature", "hello")
 	h.Handle(sdk.Op{
 		Name:   "say",
 		Access: sdk.Public, // Public | User | Admin | Internal: always set it
@@ -52,7 +54,7 @@ func (Feature) Init(h sdk.Host) error {
 		Request:  sayRequest{},
 		Response: sayResponse{},
 		Handle: sdk.JSON(func(ctx context.Context, r sdk.Request, in sayRequest) (sayResponse, error) {
-			h.Log().InfoContext(ctx, "say", "name", in.Name)
+			log.InfoContext(ctx, "say", "name", in.Name)
 			return sayResponse{Message: cfg.Greeting + ", " + in.Name}, nil
 		}),
 	})

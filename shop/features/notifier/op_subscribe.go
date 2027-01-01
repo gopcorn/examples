@@ -10,12 +10,13 @@ import (
 // onOrderPlaced handles the event order.placed. The kernel can deliver an
 // event more than one time, so the handler remembers each order that it saw.
 func onOrderPlaced(h sdk.Host) sdk.EventHandler {
+	log := h.Log().With("feature", "notifier")
 	return func(ctx context.Context, e sdk.Event) error {
 		var o order
-		h.Log().InfoContext(ctx, "----Consumed event: ", "data", string(e.Payload))
+		log.InfoContext(ctx, "----Consumed event: ", "data", string(e.Payload))
 
 		if err := json.Unmarshal(e.Payload, &o); err != nil {
-			h.Log().WarnContext(ctx, "bad order.placed event", "err", err)
+			log.WarnContext(ctx, "bad order.placed event", "err", err)
 			return nil // a bad event never succeeds, so do not try it again
 		}
 		return h.Store().InTx(ctx, func(tx sdk.Tx) error {
