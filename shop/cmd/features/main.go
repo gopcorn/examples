@@ -25,6 +25,7 @@ import (
 	"github.com/gopcorn/examples/shop/features/payments"
 	"github.com/gopcorn/examples/shop/features/reviews"
 	"github.com/gopcorn/examples/shop/features/wallet"
+	"github.com/gopcorn/examples/shop/internal/featurelog"
 	// kernelctl:imports
 )
 
@@ -56,7 +57,13 @@ func loadConfig() *config.Config {
 }
 
 func main() {
+	// The log lines of the features, also for the dashboard (see internal/featurelog).
+	logger, err := featurelog.Start(os.Getenv)
+	if err != nil {
+		log.Fatal(err)
+	}
 	cfg := client.Config{
+		Log:           logger,
 		FeatureConfig: loadConfig().Feature,
 		KernelSocket:  os.Getenv("KERNEL_SOCKET"),   // where the kernel listens
 		OwnSocket:     os.Getenv("FEATURES_SOCKET"), // where the kernel reaches this process
@@ -77,7 +84,7 @@ func main() {
 
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
-	err := client.Run(ctx, cfg,
+	err = client.Run(ctx, cfg,
 		hello.Feature{},
 		orders.Feature{},
 		catalog.Feature{},
