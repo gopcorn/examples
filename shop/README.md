@@ -42,5 +42,6 @@ To run the SQL tests, set `SHOP_TEST_DATABASE_URL` to an empty Postgres database
 | Kernel and features process in containers | `Dockerfile.kernel`, `Dockerfile.features`, `compose.yaml` (profile `docker`) | v1.8.0 |
 | Kernel mode, log buffer and log file | `kernel.env.example` (`KERNEL_ENV`, `KERNEL_LOG_*`) | v1.8.0 |
 | Admin tokens file with scopes and expiry | `admin-tokens.example.json`, `kernel.env.example`, `compose.yaml` (`KERNEL_ADMIN_TOKENS_FILE`) | v1.9.0 |
+| Size of the Postgres pool | `kernel.env.example` (`KERNEL_DB_MAX_CONNS`) | v1.9.3 |
 | Log lines of the features on the dashboard | `internal/featurelog`, `cmd/features/main.go` | dashboard v1.3.0 |
 | sqlc and the Bun ORM beside SQL by hand | `internal/kdb`, `sqlc.yaml`, `features/reviews/summary.go` | sdk v1.4.0 |
